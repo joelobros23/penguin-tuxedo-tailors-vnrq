@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Fitting | The Tuxedo Point - South Pole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ice: '#f0f9ff',
+                        glacier: '#e0f2fe',
+                        abyss: '#0f172a',
+                        frost: '#94a3b8'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice text-abyss font-serif">
+
+    <!-- Navigation -->
+    <nav class="bg-abyss text-white p-6 sticky top-0 z-50 shadow-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest uppercase">The Tuxedo Point</div>
+            <ul class="flex space-x-8 uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="hover:text-frost transition">Home</a></li>
+                <li><a href="gallery.html" class="hover:text-frost transition">The Collection</a></li>
+                <li><a href="book-fitting.html" class="border-b-2 border-white pb-1">Book Fitting</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="relative h-64 flex items-center justify-center overflow-hidden">
+        <img src="https://images.pexels.com/photos/20413999/pexels-photo-20413999.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Icy landscape" class="absolute w-full h-full object-cover opacity-40">
+        <div class="relative text-center">
+            <h1 class="text-5xl font-light mb-2 tracking-tighter">Secure Your Appointment</h1>
+            <p class="italic text-lg text-slate-600">Tailoring for the most distinguished flightless gentlemen.</p>
+        </div>
+    </header>
+
+    <!-- Booking Form Section -->
+    <main class="container mx-auto px-4 py-16 max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white shadow-2xl rounded-sm overflow-hidden">
+            
+            <!-- Image Column -->
+            <div class="hidden md:block">
+                <img src="https://images.pexels.com/photos/36732836/pexels-photo-36732836.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Penguin in a natural tuxedo" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Form Column -->
+            <div class="p-8 md:p-12">
+                <h2 class="text-2xl mb-8 border-b border-glacier pb-4 font-light uppercase tracking-widest">Consultation Details</h2>
+                
+                <form action="#" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-frost mb-2">Gentle-Penguin Name</label>
+                        <input type="text" placeholder="e.g., Sir Waddleton of Ross" class="w-full p-3 border border-glacier bg-ice focus:outline-none focus:border-abyss transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-frost mb-2">Colony/Species</label>
+                            <select class="w-full p-3 border border-glacier bg-ice focus:outline-none focus:border-abyss transition">
+                                <option>Emperor</option>
+                                <option>Adélie</option>
+                                <option>Chinstrap</option>
+                                <option>Gentoo</option>
+                                <option>Macaroni</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-frost mb-2">Desired Fit</label>
+                            <select class="w-full p-3 border border-glacier bg-ice focus:outline-none focus:border-abyss transition">
+                                <option>Bespoke Tuxedo</option>
+                                <option>Silk Bowtie Only</option>
+                                <option>Wing-Tip Alteration</option>
+                                <option>Formal Beak Polishing</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-frost mb-2">Preferred Migration Window (Date)</label>
+                        <input type="date" class="w-full p-3 border border-glacier bg-ice focus:outline-none focus:border-abyss transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-frost mb-2">Special Measurements (Flippers/Height)</label>
+                        <textarea rows="3" placeholder="Notes on plume density or chest circumference..." class="w-full p-3 border border-glacier bg-ice focus:outline-none focus:border-abyss transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-abyss text-white py-4 px-8 uppercase text-sm tracking-[0.2em] hover:bg-slate-800 transition shadow-lg">
+                        Request Fitting
+                    </button>
+                </form>
+
+                <p class="mt-6 text-[10px] text-frost uppercase text-center">Note: Appointments are subject to ice shelf stability and blizzard conditions.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Map/Location Section -->
+    <section class="bg-glacier py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-light mb-8 italic">Find us at the Axis of Elegance</h2>
+            <div class="max-w-4xl mx-auto h-80 rounded-sm shadow-inner relative overflow-hidden group">
+                <img src="https://images.pexels.com/photos/31791288/pexels-photo-31791288.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="South Pole coordinates" class="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 transition duration-1000">
+                <div class="absolute inset-0 flex items-center justify-center text-white flex-col">
+                    <p class="text-xl tracking-widest">90° 0' 0" S</p>
+                    <p class="uppercase text-xs mt-2 font-bold">The Amundsen-Scott Wing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-abyss text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6 opacity-50">
+                <p>The Tuxedo Point | South Pole Boutique</p>
+                <p class="text-sm">Established in the Permafrost, 1911</p>
+            </div>
+            <div class="flex justify-center space-x-6 text-xs uppercase tracking-widest">
+                <a href="index.html" class="hover:text-frost">Home</a>
+                <a href="gallery.html" class="hover:text-frost">Gallery</a>
+                <a href="book-fitting.html" class="hover:text-frost">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
