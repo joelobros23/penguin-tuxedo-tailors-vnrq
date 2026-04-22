@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gallery | Emperor's Couture South Pole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .gallery-card {
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+        .overlay {
+            background: rgba(15, 23, 42, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-card:hover .overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="brand-font text-2xl font-bold tracking-widest text-slate-800">EMPEROR'S COUTURE</a>
+            <ul class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <li><a href="index.html" class="hover:text-blue-600 transition">Home</a></li>
+                <li><a href="gallery.html" class="text-blue-600 border-b border-blue-600">Gallery</a></li>
+                <li><a href="book-fitting.html" class="hover:text-blue-600 transition">Book Fitting</a></li>
+            </ul>
+            <button class="md:hidden text-slate-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-20 bg-slate-900 text-white text-center">
+        <h1 class="text-5xl md:text-7xl mb-4">The Winter Collection</h1>
+        <p class="text-slate-400 uppercase tracking-[0.3em] text-sm">Bespoke Elegance for the Southern Hemisphere</p>
+    </header>
+
+    <!-- Gallery Grid -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Item 1 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/14096190/pexels-photo-14096190.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Formal Gathering" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">The Gala Suite</h3>
+                    <p class="text-sm italic">Silk-lined tuxedo for social gatherings</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/36542493/pexels-photo-36542493.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Regal Profile" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">Imperial Morning Dress</h3>
+                    <p class="text-sm italic">Structured shoulders and streamlined fit</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/14223820/pexels-photo-14223820.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Procession" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">The Promenade Look</h3>
+                    <p class="text-sm italic">Movement-focused tailoring for the active elite</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/20413999/pexels-photo-20413999.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Detailed Fit" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">Textured Velvet</h3>
+                    <p class="text-sm italic">Wind-resistant fabrics for the modern gentleman</p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/36732837/pexels-photo-36732837.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Athletic Cut" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-200 text-2xl mb-2">Aerodynamic Leisure</h3>
+                    <p class="text-sm italic">Performance wear that doesn't compromise style</p>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/31791288/pexels-photo-31791288.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Minimalist Style" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">Arctic Minimalism</h3>
+                    <p class="text-sm italic">Pure lines for the purest landscape</p>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/36501963/pexels-photo-36501963.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Aspiration" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">The Visionary</h3>
+                    <p class="text-sm italic">High-collar designs for dramatic silhouettes</p>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="gallery-card relative group aspect-[4/5]">
+                <img src="https://images.pexels.com/photos/36732836/pexels-photo-36732836.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Casual Friday" class="w-full h-full object-cover transition duration-700">
+                <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-6 text-center">
+                    <h3 class="text-2xl mb-2">Social Hour</h3>
+                    <p class="text-sm italic">Perfect for post-hunt cocktails</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="bg-blue-50 py-20 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl mb-6">Ready to look your best?</h2>
+            <p class="text-lg text-slate-600 mb-8 font-light italic">Every tuxedo we craft is tailored to your unique plumage and proportions. Appointments are strictly required.</p>
+            <a href="book-fitting.html" class="inline-block bg-slate-900 text-white px-10 py-4 uppercase tracking-widest text-xs font-bold hover:bg-slate-800 transition duration-300">Request a Fitting</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <p class="brand-font text-xl font-bold tracking-widest">EMPEROR'S COUTURE</p>
+                <p class="text-xs text-slate-500 uppercase tracking-tighter">90°S Latitude, South Pole Station</p>
+            </div>
+            <div class="text-xs text-slate-400 uppercase tracking-widest">
+                &copy; 2023 Emperor's Couture Boutique. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
