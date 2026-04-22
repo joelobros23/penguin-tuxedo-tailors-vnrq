@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@100..900&display=swap');
+
+:root {
+  --antarctic-white: #f8fafc;
+  --glacier-blue: #cbd5e1;
+  --deep-ocean: #0f172a;
+  --tuxedo-black: #020617;
+  --aurora-glow: rgba(16, 185, 129, 0.2);
+  --ice-shimmer: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.2) 100%);
+  --beak-gold: #f59e0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--tuxedo-black);
+  }
+  
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--antarctic-white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .btn-tuxedo {
+    @apply relative px-8 py-3 transition-all duration-500 ease-in-out uppercase tracking-widest text-sm font-bold;
+    background: var(--antarctic-white);
+    color: var(--tuxedo-black);
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  }
+
+  .btn-tuxedo:hover {
+    @apply bg-transparent text-white;
+    box-shadow: inset 0 0 0 2px var(--antarctic-white);
+    transform: translateY(-2px);
+  }
+
+  .nav-link {
+    @apply relative text-sm uppercase tracking-tighter transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-white transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient-ice {
+    background: linear-gradient(to bottom right, #ffffff 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .aurora-bg {
+    background: radial-gradient(circle at 50% -20%, var(--aurora-glow), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1), transparent 40%);
+  }
+
+  .ice-border {
+    position: relative;
+  }
+
+  .ice-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent, rgba(255,255,255,0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Custom Penguin Silhouette Ornamentation */
+.penguin-mark {
+  width: 40px;
+  height: 40px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 15.3l-2.45-1.42c-.52-.3-1.16-.13-1.46.39-.3.52-.13 1.16.39 1.46L11 19.18V22c0 .55.45 1 1 1s1-.45 1-1v-2.82l2.52-1.45c.52-.3.69-.94.39-1.46-.3-.52-.94-.69-1.46-.39L12 17.3zM18 9h-3.21l-1.92-2.11c-.48-.52-1.29-.55-1.81-.07-.03.02-.05.05-.07.07L9.21 9H6c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h2l.09 3.12c.02.6.51 1.07 1.11 1.05.57-.02 1.03-.46 1.05-1.03L10.32 16h3.36l.07 3.14c.02.6.51 1.07 1.11 1.05.57-.02 1.03-.46 1.05-1.03L16 16h2c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E") no-repeat center;
+}
+
+/* Frozen Texture Overlay */
+.frost-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/ice-age.png");
+  opacity: 0.05;
+  z-index: 50;
+}
+
+/* Snowflake Animation */
+@keyframes snowfall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(20px); opacity: 0; }
+}
+
+.snow-flake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+/* Tailored Hover States */
+.product-image-container {
+  overflow: hidden;
+}
+
+.product-image-container img {
+  transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.product-image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Custom Scrollbar for Glacial Feel */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tuxedo-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Formal Lining Detail */
+.lining-accent {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.02) 10px,
+    rgba(255, 255, 255, 0.02) 20px
+  );
+}
+
+/* Bowtie Iconography */
+.bowtie-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.bowtie-divider::before,
+.bowtie-divider::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(to right, transparent, var(--glacier-blue));
+}
+
+.bowtie-divider::after {
+  background: linear-gradient(to left, transparent, var(--glacier-blue));
+}
+
+.diamond-pivot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--glacier-blue);
+  transform: rotate(45deg);
+}
+
+/* Specific Section Adjustments */
+.hero-kerning {
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+@media (max-width: 768px) {
+  .hero-kerning {
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
+}
